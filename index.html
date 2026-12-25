@@ -2371,16 +2371,6 @@
         padding-right: 0
       }
 
-      /* 工具浮层完全脱离卡片排版，不占用文字、时间或底部信息的位置。 */
-      .card .tools {
-        position:absolute;left:var(--tools-left,auto);top:var(--tools-top,2px);right:var(--tools-right,24px);
-        margin:0;display:flex;gap:4px;z-index:4;opacity:0;visibility:hidden;pointer-events:none
-      }
-      .card .tools .tbtn{width:var(--tools-size,24px);height:var(--tools-size,24px)}
-      .card .tools .tbtn svg{width:min(14px,100%);height:min(14px,100%)}
-      :root[data-card-tools="on"] .card:hover .tools,
-      :root[data-card-tools="on"] .card:focus-within .tools{opacity:1;visibility:visible;pointer-events:auto}
-
       .ctab table {
         table-layout: fixed
       }
@@ -2644,6 +2634,81 @@
         :root[data-skin="classic"] .grid{grid-template-columns:1fr;gap:14px}
         :root[data-skin="classic"] .card{min-height:174px;padding:19px}
       }
+
+      /* ===== 卡片快捷按钮布局修复 ===== */
+      /* 按钮参与顶栏的正常弹性排版：模型标签 → 快捷按钮 → 日期，不再绝对定位或覆盖时间。 */
+      .card .top {
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card .tools {
+        display: none;
+        margin-left: auto;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 4px;
+        position: static;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .15s;
+        z-index: 2;
+      }
+
+      :root[data-card-tools="on"] .card .tools {
+        display: flex;
+      }
+
+      :root[data-card-tools="on"] .card:hover .tools,
+      :root[data-card-tools="on"] .card:focus-within .tools,
+      :root[data-card-tools="on"] .card .tools.keep {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .card .tools .tbtn {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+      }
+
+      .card .tools .tbtn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .card .top .badge {
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+
+      :root[data-skin="classic"] .card .top .badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card .top .legacy-date {
+        margin-left: auto;
+        flex: 0 0 auto;
+      }
+
+      :root[data-card-tools="on"] .card .top .tools + .legacy-date {
+        margin-left: 0;
+      }
+
+      /* 新版主题的卡片较窄：按钮在标签下方单独占一行并右对齐，避免挤占模型标签文字。 */
+      :root[data-skin="modern"][data-card-tools="on"] .card .top {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      :root[data-skin="modern"][data-card-tools="on"] .card .top .tools {
+        flex: 0 0 100%;
+        justify-content: flex-end;
+        margin-left: 0;
+      }
     </style>
   </head>
 
@@ -2881,6 +2946,29 @@
       const FULL = true;
       // [文件名, 字节数, GitHub 提交时间(秒), 已确认顺序号, 是否跨厂商排序]；历史时间保留既有来源。
       const SNAP = [
+        ["Claude Fable 5.2 Max 作品 2026.12.25 MONOLIT v2.1.19.3.html", 361826, 1798161716, null],
+        ["Claude Opus 5.5 High 作品 2026.12.25 巨构 OS v2.1.19.3.html", 330227, 1798143202, null],
+        ["Claude Opus 5.6 作品 2026.12.25 浮空 OS v2.1.19.3.html", 312934, 1798141394, null],
+        ["Claude Opus 5.6 作品 2026.12.25 澄界 OS v2.1.19.3.html", 299288, 1798137548, null],
+        ["GPT-6.2 Astra Max 作品 2026.12.25 RIFT OS v2.1.19.3.html", 221234, 1798135152, null],
+        ["Claude Opus 5.6 作品 2026.12.25 褶屿 PLICA v2.1.19.3.html", 323618, 1798134988, null],
+        ["Claude Opus 5.6 作品 2026.12.25 Exuvia 蜕层 v2.1.19.3.html", 308032, 1798134834, null],
+        ["Claude Opus 5.6 xHigh 作品 2026.12.25 籽夜 OS v2.1.19.3.html", 378738, 1798134691, null],
+        ["Hy4.1 Flash 作品 2026.12.24 KYRVA OS v2.1.19.3.html", 265429, 1798111354, null],
+        ["Claude Sonnet 5.6 作品 2026.12.24 开片 OS v2.1.19.3.html", 213240, 1798102679, null],
+        ["DeepSeek V4.1 Flash Max 作品 2026.12.24 YINGUANG OS v2.1.19.3.html", 498193, 1798102603, null],
+        ["Claude Sonnet 5.5 High 作品 2026.12.24 刻漏 OS v2.1.19.3.html", 318874, 1798102305, null],
+        ["Gemini 4 Hydrogen xHigh 作品 2026.12.24 YAOSHU OS v2.1.19.3.html", 375139, 1798097542, null],
+        ["Claude Opus 5.6 Max 作品 2026.12.24 霁石 OS v2.1.19.3.html", 474007, 1798096947, null],
+        ["Claude Opus 5.6 xHigh 作品 2026.12.24 息壤 OS v2.1.19.3.html", 350857, 1798096746, null],
+        ["Claude Opus 5.6 Max 作品 2026.12.24 淬声 OS v2.1.19.3.html", 452533, 1798096552, null],
+        ["Kimi K3.1 Pro Max 作品 2026.12.24 砚序 YANXU v2.1.19.3.html", 201553, 1798096363, null],
+        ["Claude Opus 5.6 xHigh 作品 2026.12.24 汐层 Siltra v2.1.19.3.html", 361523, 1798096074, null],
+        ["Claude Opus 5.6 xHigh 作品 2026.12.24 岩缝 Lithoseam v2.1.19.3.html", 354947, 1798060070, null],
+        ["Claude Sonnet 5.6 Low 作品 2026.12.23 砚台 OS v2.1.19.3.html", 140190, 1797960794, null],
+        ["Claude Opus 5.6 Max 作品 2026.12.22 夜瓤 OS v2.1.19.3.html", 448723, 1797949522, null],
+        ["Claude Opus 5.6 Max 作品 2026.12.22 昼沉 Dayfall v2.1.19.3.html", 406205, 1797944673, null],
+        ["Claude Opus 5.6 Low 作品 2026.12.22 褶屿 PLICA v2.1.19.3.html", 256772, 1797944638, null],
         ["Claude Opus 5.6 Max 作品 2026.12.22 千里 OS v2.1.19.2.html", 336611, null, null],
         ["Claude Opus 5.6 Max 作品 2026.12.22 天青 OS v2.1.19.2.html", 475428, null, null],
         ["Claude Sonnet 5.6 Max 作品 2026.12.22 ColeOS v2.1.19.2.html", 354105, null, null],
@@ -3429,6 +3517,7 @@
         family: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
         win: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
         tab: '<path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+        src: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
         star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
         cmp: '<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/>',
         x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -4407,11 +4496,11 @@
         const c = vc(w.cls);
         const st = w.st;
         return `<a class="card" href="${URLF(w.file)}" target="_blank" rel="noopener" data-f="${esc(w.file)}" data-vendor="${esc(w.cls)}" style="--vc:${c};animation-delay:${Math.min(i, 24) * 18}ms">
-    <div class="top">${badge(w)}<span class="legacy-date num">${w.date}</span></div>
-    <span class="tools">
+    <div class="top">${badge(w)}<span class="tools">
+      <button class="tbtn" data-a="src" title="在 GitHub 查看源码" aria-label="在 GitHub 查看源码">${ic('src')}</button>
       <button class="tbtn cmp${CMP.includes(w.file) ? ' on' : ''}" data-a="cmp" title="加入对比 (最多 4 件)" aria-label="加入对比">${ic('cmp')}</button>
       <button class="tbtn${FAV.has(w.file) ? ' on' : ''}" data-a="fav" title="收藏" aria-label="收藏">${ic('star')}</button>
-    </span>
+    </span><span class="legacy-date num">${w.date}</span></div>
     <h3>${esc(w.name)}</h3>
     <div class="sub"><span class="v num">${esc(w.ver)}</span><span class="date-sep">·</span><span class="modern-date num">${w.date}</span></div>
     ${FULL ? '/*PAL*/' : ''}
@@ -4648,33 +4737,6 @@
             cardGlowTimers.delete(card);
           }, 950));
         };
-        function positionCardTools(card) {
-          if (PREF.cardTools !== true || !card) return;
-          const tools = card.querySelector('.tools'), date = card.querySelector('.legacy-date'), badge = card.querySelector('.top .badge');
-          if (!tools || !badge) return;
-          const box = card.getBoundingClientRect(), badgeBox = badge.getBoundingClientRect();
-          const dateBox = date && date.getClientRects().length ? date.getBoundingClientRect() : null;
-          const size = 24, width = size * 2 + 4;
-          const left = dateBox ? dateBox.left - box.left - width - 8 : -1;
-          if (dateBox && left >= badgeBox.right - box.left + 6) {
-            tools.style.setProperty('--tools-left', left + 'px');
-            tools.style.setProperty('--tools-right', 'auto');
-            tools.style.setProperty('--tools-top', Math.max(0, dateBox.top - box.top + (dateBox.height - size) / 2) + 'px');
-            tools.style.setProperty('--tools-size', size + 'px');
-          } else {
-            const padding = parseFloat(getComputedStyle(card).paddingTop) || 15;
-            tools.style.setProperty('--tools-left', 'auto');
-            tools.style.setProperty('--tools-right', getComputedStyle(card).paddingRight);
-            tools.style.setProperty('--tools-top', '1px');
-            tools.style.setProperty('--tools-size', Math.max(10, Math.min(20, padding - 3)) + 'px');
-          }
-        }
-        $('#res').addEventListener('pointerover', e => {
-          const card = e.target.closest('.card');
-          if (card && !card.contains(e.relatedTarget)) positionCardTools(card);
-        });
-        $('#res').addEventListener('focusin', e => positionCardTools(e.target.closest('.card')));
-        addEventListener('resize', () => positionCardTools(document.querySelector('#res .card:hover')));
         // 工具栏
         $('#sort').innerHTML = SORTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
         $('#grp').innerHTML = [
@@ -4951,6 +5013,10 @@
           if (a) {
             e.preventDefault();
             e.stopPropagation();
+            if (a === 'src') {
+              window.open(`https://github.com/${CFG.owner}/${CFG.repo}/blob/HEAD/${URLF(f)}`, '_blank', 'noopener');
+              return;
+            }
             if (a === 'fav') toggleFav(f);
             else toggleCmp(f);
             syncCardFlags(f);
@@ -5041,8 +5107,12 @@
         });
         document.addEventListener('click', e => {
           if (!e.target.closest('#menu') && !e.target.closest('#help')) hideMenu();
-          if ($('#side').classList.contains('on') && !e.target.closest('#side') && !e.target.closest('#mfb')) $(
-            '#side').classList.remove('on');
+          // 侧栏内点击后可能立即重绘并移除原节点；用事件派发时的路径判断来源，避免“展开模型”等操作误触外部点击关闭。
+          const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+          const side = $('#side'), mfb = $('#mfb');
+          const inSide = path.includes(side) || e.target.closest?.('#side');
+          const inMfb = path.includes(mfb) || e.target.closest?.('#mfb');
+          if (side.classList.contains('on') && !inSide && !inMfb) side.classList.remove('on');
         });
         let rt;
         addEventListener('resize', () => {
@@ -5266,6 +5336,7 @@
       <button class="ib sm" data-v="info" title="代码信息 (I)">${ic('info')}</button>
       <button class="ib sm" data-v="fav" title="收藏">${ic('star')}</button>
       <button class="ib sm" data-v="cmp" title="加入对比">${ic('cmp')}</button>
+      <button class="ib sm" data-v="src" title="在 GitHub 查看源码">${ic('src')}</button>
       <button class="ib sm" data-v="link" title="复制分享链接">${ic('link')}</button>
       <button class="ib sm" data-v="tab" title="在新标签页打开">${ic('tab')}</button>
       <span class="sep"></span>
@@ -5299,6 +5370,7 @@
             syncCardFlags(f);
           } else if (a === 'link') copyLink(f);
           else if (a === 'tab') window.open(URLF(f), '_blank', 'noopener');
+          else if (a === 'src') window.open(`https://github.com/${CFG.owner}/${CFG.repo}/blob/HEAD/${URLF(f)}`, '_blank', 'noopener');
           else if (a === 'max') {
             $('#ov').classList.toggle('max');
             PREF.vmax = $('#ov').classList.contains('max');
@@ -7714,6 +7786,29 @@
         "Gemini 4 Neon 作品 2026.12.7 隙曜 OS v2.1.19.2.html": {"l":8083,"c":11.3,"j":87.8,"t":"隙曜 OS · XIYAO — 压电折光桌面系统","p":["d99b43","ece5d8","0d1117","d45d5d","47a89c","9aa5b1"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":888,"kf":8,"s":404194,"u":1796640053},
         "Gemini 4 Neon 作品 2026.12.7 穹仪 OS v2.1.19.2.html": {"l":12024,"c":9.5,"j":89.9,"t":"穹仪 · KHORA OS — 浏览器虚拟操作系统","p":["d4b062","000000","38c99e","ffffff","9aa3b2","181b20"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":940,"kf":5,"s":556375,"u":1796640013},
         "Gemini 4 Neon 作品 2026.12.7 KHORA OS v2.1.19.2.html": {"l":9690,"c":11.9,"j":87.5,"t":"KHORA OS · 折光岩仪","p":["d89a4b","4da89b","0d1013","ece8df","d15b4f","706d66"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":956,"kf":6,"s":452287,"u":1796574429},
+        "Claude Fable 5.2 Max 作品 2026.12.25 MONOLIT v2.1.19.3.html": {"s":361826,"u":1798161716,"l":2727,"c":8.8,"j":90.7,"t":"巨构 OS · MONOLIT","p":["e2371f","e0b02a","141412","ebe7dc","c0563a","ff7a66"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1070,"kf":12},
+        "Claude Opus 5.5 High 作品 2026.12.25 巨构 OS v2.1.19.3.html": {"s":330227,"u":1798143202,"l":1921,"c":17.3,"j":82.3,"t":"巨构 OS · MONOLITH","p":["000000","e0301e","ffffff","ebe5d6","ff6b5a","222222"],"x":["fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":962,"kf":12},
+        "Claude Opus 5.6 作品 2026.12.25 浮空 OS v2.1.19.3.html": {"s":312934,"u":1798141394,"l":1483,"c":11.2,"j":88.2,"t":"浮空 OS","p":["ffffff","000000","c2402b","985a00","0b657f","f0b54a"],"x":["fonts.googleapis.com"],"f":["opfs","idb","ls","audio","canvas","webgl","worker","zip","drag","touch","clip","fs"],"fn":1357,"kf":7},
+        "Claude Opus 5.6 作品 2026.12.25 澄界 OS v2.1.19.3.html": {"s":299288,"u":1798137548,"l":1255,"c":14.5,"j":84.8,"t":"澄界 OS","p":["ffffff","000000","ff7d7d","b3261e","d2503c","3a404a"],"x":["fonts.gstatic.com","fonts.googleapis.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","webgl","worker","zip","drag","touch","clip","fs"],"fn":1304,"kf":7},
+        "GPT-6.2 Astra Max 作品 2026.12.25 RIFT OS v2.1.19.3.html": {"s":221234,"u":1798135152,"l":605,"c":18.1,"j":80.3,"t":"RIFT OS | 裂层工作空间","p":["000000","53564c","935920","ec7336","ff9d4b","e5e6dd"],"x":["cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":838,"kf":4},
+        "Claude Opus 5.6 作品 2026.12.25 褶屿 PLICA v2.1.19.3.html": {"s":323618,"u":1798134988,"l":1335,"c":12.5,"j":87,"t":"褶屿 PLICA","p":["000000","14211f","b3261e","ffffff","d8443c","f2cf52"],"x":["fonts.gstatic.com","fonts.googleapis.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1571,"kf":8},
+        "Claude Opus 5.6 作品 2026.12.25 Exuvia 蜕层 v2.1.19.3.html": {"s":308032,"u":1798134834,"l":1625,"c":12.6,"j":87,"t":"Exuvia 蜕层","p":["2a0d08","ffffff","f2b36b","bba3ab","422d39","8fc7b5"],"x":["fonts.gstatic.com","fonts.googleapis.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1315,"kf":7},
+        "Claude Opus 5.6 xHigh 作品 2026.12.25 籽夜 OS v2.1.19.3.html": {"s":378738,"u":1798134691,"l":1420,"c":13.1,"j":86.4,"t":"籽夜 OS","p":["000000","ffffff","b4cf6e","e8765c","291e25","bb99aa"],"x":["fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1789,"kf":7},
+        "Hy4.1 Flash 作品 2026.12.24 KYRVA OS v2.1.19.3.html": {"s":265429,"u":1798111354,"l":4040,"c":18.8,"j":79.6,"t":"KYRVA · 凯尔瓦操作系统","p":["e8a24a","ffffff","000000","eae5da","5fd6c4","6d7889"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":682,"kf":5},
+        "Claude Sonnet 5.6 作品 2026.12.24 开片 OS v2.1.19.3.html": {"s":213240,"u":1798102679,"l":1987,"c":10.4,"j":88.9,"t":"开片 OS","p":["ffffff","b4361f","2a9d8f","3fd0c0","e5604d","122a30"],"x":["cdn.jsdelivr.net","fonts.googleapis.com","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":935,"kf":3},
+        "DeepSeek V4.1 Flash Max 作品 2026.12.24 YINGUANG OS v2.1.19.3.html": {"s":498193,"u":1798102603,"l":3588,"c":22.7,"j":74,"t":"夤光 · YINGUANG OS","p":["e8c17e","000000","ffffff","6fd2bd","07182b","ff9256"],"x":["fonts.googleapis.com","fonts.gstatic.com","unpkg.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":1194,"kf":9},
+        "Claude Sonnet 5.5 High 作品 2026.12.24 刻漏 OS v2.1.19.3.html": {"s":318874,"u":1798102305,"l":1906,"c":18.7,"j":80.7,"t":"刻漏 OS · Clepsydra","p":["ffffff","000000","ff7a6b","3fd6b4","c0392b","333333"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","zip","drag","touch","clip","fs"],"fn":1065,"kf":7},
+        "Gemini 4 Hydrogen xHigh 作品 2026.12.24 YAOSHU OS v2.1.19.3.html": {"s":375139,"u":1798097542,"l":8453,"c":15,"j":83.7,"t":"曜枢 · YAOSHU OS — 沧枢墨琉桌面环境","p":["e5c687","d96b5a","b83b28","000000","ffffff","7fd1b9"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":545,"kf":2},
+        "Claude Opus 5.6 Max 作品 2026.12.24 霁石 OS v2.1.19.3.html": {"s":474007,"u":1798096947,"l":2624,"c":14.1,"j":85.5,"t":"霁石 OS","p":["000000","ffffff","d4d6d0","4a4a4a"],"x":[],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":2260,"kf":9},
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 息壤 OS v2.1.19.3.html": {"s":350857,"u":1798096746,"l":1839,"c":13.2,"j":85.8,"t":"息壤 OS","p":["000000","ffffff","e2a93b","ff8573","12271c","a6dcc0"],"x":["cdn.jsdelivr.net","fonts.googleapis.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1673,"kf":8},
+        "Claude Opus 5.6 Max 作品 2026.12.24 淬声 OS v2.1.19.3.html": {"s":452533,"u":1798096552,"l":2024,"c":15.8,"j":83.7,"t":"淬声 OS","p":["000000","ffffff","e6b968","e2705a","b9b2a6","7fb4cf"],"x":[],"f":["opfs","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1770,"kf":7},
+        "Kimi K3.1 Pro Max 作品 2026.12.24 砚序 YANXU v2.1.19.3.html": {"s":201553,"u":1798096363,"l":382,"c":17.8,"j":80.7,"t":"砚序 YANXU · 私有网络操作系统","p":["111813","c99b58","ffffff","e8e1d2","8c5a21","d45f45"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","zip","drag","touch","clip","fs"],"fn":665,"kf":10},
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 汐层 Siltra v2.1.19.3.html": {"s":361523,"u":1798096074,"l":1408,"c":14.5,"j":85,"t":"汐层 Siltra","p":["000000","ffffff","86d3c3","a32f22","ff7f78","efd27a"],"x":["fonts.gstatic.com","fonts.googleapis.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1564,"kf":6},
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 岩缝 Lithoseam v2.1.19.3.html": {"s":354947,"u":1798060070,"l":1870,"c":12.5,"j":87.1,"t":"岩缝 Lithoseam","p":["000000","ffffff","2a2100","e2604c","e9c85a","16322b"],"x":["fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1627,"kf":5},
+        "Claude Sonnet 5.6 Low 作品 2026.12.23 砚台 OS v2.1.19.3.html": {"s":140190,"u":1797960794,"l":867,"c":14.8,"j":84.5,"t":"砚台 · Web OS","p":["ffffff","000000","a65f00","352405","b8341f","ffab2e"],"x":["fonts.googleapis.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","canvas","worker","zip","drag","touch","clip","fs"],"fn":789,"kf":3},
+        "Claude Opus 5.6 Max 作品 2026.12.22 夜瓤 OS v2.1.19.3.html": {"s":448723,"u":1797949522,"l":2274,"c":14.3,"j":85.2,"t":"夜瓤","p":["000000","ffffff","ff7d69","8f6200","ba2b2b","2c7a38"],"x":["fonts.googleapis.com","fonts.gstatic.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1948,"kf":7},
+        "Claude Opus 5.6 Max 作品 2026.12.22 昼沉 Dayfall v2.1.19.3.html": {"s":406205,"u":1797944673,"l":2206,"c":10.4,"j":89,"t":"昼沉 Dayfall","p":["ffffff","000000","9fe6d4","6b5058","c9b8b3","d8d8d8"],"x":["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1709,"kf":7},
+        "Claude Opus 5.6 Low 作品 2026.12.22 褶屿 PLICA v2.1.19.3.html": {"s":256772,"u":1797944638,"l":1369,"c":14.2,"j":85.4,"t":"褶屿 PLICA","p":["000000","ffffff","9fdcc3","e8b04b","f0776a","15241e"],"x":["fonts.googleapis.com","cdn.jsdelivr.net","unpkg.com"],"f":["opfs","idb","ls","audio","canvas","worker","zip","drag","touch","clip","fs"],"fn":1192,"kf":7},
       };
       const TAGS_SNAP = {
         "Claude Opus 5.6 Max 作品 2026.12.22 千里 OS v2.1.19.2.html": ["Web OS", "桌面"],
@@ -7829,6 +7924,29 @@
         "Gemini 4 Neon 作品 2026.12.7 隙曜 OS v2.1.19.2.html": ["Web OS", "桌面"],
         "Gemini 4 Neon 作品 2026.12.7 穹仪 OS v2.1.19.2.html": ["Web OS", "桌面"],
         "Gemini 4 Neon 作品 2026.12.7 KHORA OS v2.1.19.2.html": ["Web OS", "桌面"],
+        "Claude Fable 5.2 Max 作品 2026.12.25 MONOLIT v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.5 High 作品 2026.12.25 巨构 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 作品 2026.12.25 浮空 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 作品 2026.12.25 澄界 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "GPT-6.2 Astra Max 作品 2026.12.25 RIFT OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 作品 2026.12.25 褶屿 PLICA v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 作品 2026.12.25 Exuvia 蜕层 v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 xHigh 作品 2026.12.25 籽夜 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Hy4.1 Flash 作品 2026.12.24 KYRVA OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.6 作品 2026.12.24 开片 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "DeepSeek V4.1 Flash Max 作品 2026.12.24 YINGUANG OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.5 High 作品 2026.12.24 刻漏 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Gemini 4 Hydrogen xHigh 作品 2026.12.24 YAOSHU OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 Max 作品 2026.12.24 霁石 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 息壤 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 Max 作品 2026.12.24 淬声 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Kimi K3.1 Pro Max 作品 2026.12.24 砚序 YANXU v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 汐层 Siltra v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 xHigh 作品 2026.12.24 岩缝 Lithoseam v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Sonnet 5.6 Low 作品 2026.12.23 砚台 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 Max 作品 2026.12.22 夜瓤 OS v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 Max 作品 2026.12.22 昼沉 Dayfall v2.1.19.3.html": ["Web OS", "桌面"],
+        "Claude Opus 5.6 Low 作品 2026.12.22 褶屿 PLICA v2.1.19.3.html": ["Web OS", "桌面"],
       };
       const TAGS = Object.assign({}, TAGS_SNAP);
       let LOCAL = LS.get('stats2', {});
